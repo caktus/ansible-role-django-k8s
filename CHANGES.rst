@@ -3,6 +3,11 @@ caktus.django-k8s
 
 Changes
 -------
+v1.13.0 on December 22, 2026
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* Add PodDisruptionBudgets for the wsgi/asgi web containers. Enabled by default with ``minAvailable: 1``; disable with ``k8s_container_pod_disruption_budget_enabled: false`` or set ``k8s_container_pod_disruption_budget_min_available``.
+
 v1.12.3
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 

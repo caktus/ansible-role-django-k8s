@@ -130,6 +130,28 @@ Configuration
 Review all of the variables in ``defaults/main.yml`` to see which configuration options
 are available.
 
+PodDisruptionBudget
+```````````````````
+
+The role creates a PodDisruptionBudget (``minAvailable: 1``) for each web container
+(wsgi and asgi) so at least one replica stays available during voluntary
+disruptions (node drains, cluster autoscaling). Disable or tune with:
+
+.. code-block:: yaml
+
+  k8s_container_pod_disruption_budget_enabled: true
+  k8s_container_pod_disruption_budget_min_available: 1
+
+Note that with only one replica, ``minAvailable: 1`` will block node drains.
+
+To create the PDB for the wsgi container only (and not the asgi container), set the
+override variable::
+
+  k8s_web_container_asgi_override:
+    # ... other existing override variables
+    pod_disruption_budget:
+      enabled: false
+
 Celery
 ``````
 
