@@ -119,6 +119,21 @@ spec:
   selector:
     app: "{{ container["name"] }}"
 ---
+{% if container.get('pod_disruption_budget', {}).get('enabled', true) | bool %}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: "{{ container["name"] }}-pdb"
+  labels:
+    app: "{{ container["name"] }}"
+  namespace: "{{ k8s_namespace }}"
+spec:
+  minAvailable: {{ container.get('pod_disruption_budget', {}).get('min_available', 1) }}
+  selector:
+    matchLabels:
+      app: "{{ container["name"] }}"
+---
+{% endif %}
 {% endfor %}
 
 {# --- INGRESS NGINX --- #}

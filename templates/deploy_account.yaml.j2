@@ -27,6 +27,7 @@ rules:
       - extensions
       - networking.k8s.io
       - traefik.io
+      - policy
     resources:
       - configmaps
       - deployments
@@ -36,6 +37,7 @@ rules:
       - pods
       - replicasets
       - secrets
+      - poddisruptionbudgets
       - services
       - statefulsets
       - ingressroutes
